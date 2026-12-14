@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
-const { ResourceStore } = require("../server");
+const { ResourceStore, createApp } = require("../server");
 
 async function createStore() {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "resourcebooking-"));
@@ -55,4 +55,31 @@ test("creates resource with a unique direct-link slug", async () => {
     store.createResource({ name: "Duplicate", slug: "club-camera-2", type: "camera" }),
     /already in use/,
   );
+});
+
+test("deletes a resource through the authenticated admin endpoint", async () => {
+  const store = await createStore();
+  const server = createApp(store, "test-admin-key");
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+
+  try {
+    const address = server.address();
+    const baseUrl = `http://127.0.0.1:${address.port}`;
+    const unauthorized = await fetch(`${baseUrl}/api/admin/resources/camera`, {
+      method: "DELETE",
+    });
+    assert.equal(unauthorized.status, 401);
+
+    const authorized = await fetch(`${baseUrl}/api/admin/resources/camera`, {
+      method: "DELETE",
+      headers: { Authorization: "Bearer test-admin-key" },
+    });
+    assert.equal(authorized.status, 200);
+    assert.equal((await authorized.json()).resource.slug, "camera");
+    assert.equal(store.getResource("camera"), null);
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close((error) => error ? reject(error) : resolve());
+    });
+  }
 });

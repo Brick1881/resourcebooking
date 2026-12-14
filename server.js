@@ -139,6 +139,17 @@ class ResourceStore {
     });
   }
 
+  deleteResource(slug) {
+    return this._mutate((data) => {
+      const index = data.resources.findIndex((resource) => resource.slug === slug);
+      if (index === -1) {
+        throw new Error("Resource not found.");
+      }
+
+      return data.resources.splice(index, 1)[0];
+    });
+  }
+
   recordEvent(slug, action, holderInput) {
     const holder = validateHolder(holderInput);
 
@@ -214,7 +225,7 @@ function resourceUrl(resource) {
     : `/resource/${resource.slug}`;
 }
 
-function createApp(store) {
+function createApp(store, adminKey = ADMIN_KEY) {
   const server = http.createServer(async (request, response) => {
     const url = new URL(request.url, "http://localhost");
     const pathname = decodeURIComponent(url.pathname);
@@ -246,7 +257,7 @@ function createApp(store) {
           ? authorization.slice(7)
           : "";
 
-        if (!compareSecret(providedKey, ADMIN_KEY)) {
+        if (!compareSecret(providedKey, adminKey)) {
           return sendJson(response, 401, { error: "Invalid admin key." });
         }
 
@@ -256,6 +267,21 @@ function createApp(store) {
           resource,
           url: resourceUrl(resource),
         });
+      }
+
+      const adminResourceMatch = pathname.match(/^\/api\/admin\/resources\/([a-z0-9-]+)$/);
+      if (request.method === "DELETE" && adminResourceMatch) {
+        const authorization = request.headers.authorization || "";
+        const providedKey = authorization.startsWith("Bearer ")
+          ? authorization.slice(7)
+          : "";
+
+        if (!compareSecret(providedKey, adminKey)) {
+          return sendJson(response, 401, { error: "Invalid admin key." });
+        }
+
+        const resource = await store.deleteResource(adminResourceMatch[1]);
+        return sendJson(response, 200, { resource });
       }
 
       const resourcePage = pathname.match(/^\/(?:camera|resource)\/([a-z0-9-]+)$/);

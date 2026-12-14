@@ -277,6 +277,16 @@ a {
   background: white;
 }
 
+.button-danger {
+  color: #8e261b;
+  border-color: #dba49d;
+  background: white;
+}
+
+.button-danger:hover {
+  background: #fff1ef;
+}
+
 .full-width {
   width: 100%;
 }
@@ -397,6 +407,30 @@ label small {
   min-height: 22px;
   color: #a52e22;
   font-weight: 700;
+}
+
+.admin-resource-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-resource-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin-resource-details {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-resource-details span {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .toast {

@@ -22,15 +22,18 @@
     <main class="page-shell narrow">
       <section class="hero">
         <p class="eyebrow">Admin</p>
-        <h1>Add shared resources</h1>
-        <p>Add cameras or other equipment. Each resource receives its own direct link.</p>
+        <h1>Add or delete shared resources</h1>
+        <p>Manage cameras and other shared equipment from this page.</p>
       </section>
 
-      <form id="admin-form" class="panel">
+      <section class="panel">
         <label>
           Admin key
           <input id="admin-key" type="password" autocomplete="current-password" required>
         </label>
+      </section>
+
+      <form id="admin-form" class="panel">
         <label>
           Resource name
           <input id="resource-name" required maxlength="80" placeholder="Club camera 2">
@@ -56,6 +59,15 @@
         <h2 id="created-name"></h2>
         <a id="created-link" class="button button-primary" href="#">Open direct link</a>
       </div>
+
+      <section class="panel">
+        <h2>Delete a resource</h2>
+        <p class="muted">Deleted resources and their possession history cannot be recovered.</p>
+        <p id="delete-error" class="form-error" role="alert"></p>
+        <div id="admin-resource-list" class="admin-resource-list">
+          <p class="muted">Loading resources…</p>
+        </div>
+      </section>
     </main>
     <script src="/app.js"></script>
   </body>

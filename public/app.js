@@ -307,16 +307,22 @@
     const form = document.querySelector("#admin-form");
     if (!form) return;
 
+    const adminKey = document.querySelector("#admin-key");
+    const error = document.querySelector("#admin-error");
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const error = document.querySelector("#admin-error");
       error.textContent = "";
 
       try {
+        if (!adminKey.value) {
+          throw new Error("Enter the admin key.");
+        }
+
         const result = await api("/api/admin/resources", {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${document.querySelector("#admin-key").value}`,
+            Authorization: `Bearer ${adminKey.value}`,
           },
           body: JSON.stringify({
             name: document.querySelector("#resource-name").value,
@@ -335,6 +341,73 @@
         error.textContent = requestError.message;
       }
     });
+
+    await renderAdminResources();
+  }
+
+  async function renderAdminResources() {
+    const list = document.querySelector("#admin-resource-list");
+    if (!list) return;
+
+    const deleteError = document.querySelector("#delete-error");
+
+    try {
+      const { resources } = await api("/api/resources");
+      if (!resources.length) {
+        list.replaceChildren();
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "No resources have been added yet.";
+        list.append(empty);
+        return;
+      }
+
+      list.replaceChildren(...resources.map((resource) => {
+        const row = document.createElement("div");
+        row.className = "admin-resource-row";
+
+        const details = document.createElement("div");
+        details.className = "admin-resource-details";
+        const name = document.createElement("strong");
+        name.textContent = resource.name;
+        const slug = document.createElement("span");
+        slug.textContent = `/${resource.slug}`;
+        details.append(name, slug);
+
+        const button = document.createElement("button");
+        button.className = "button button-danger";
+        button.type = "button";
+        button.textContent = "Delete";
+        button.addEventListener("click", async () => {
+          deleteError.textContent = "";
+          if (!window.confirm(`Delete "${resource.name}"? This cannot be undone.`)) {
+            return;
+          }
+
+          try {
+            const adminKey = document.querySelector("#admin-key");
+            if (!adminKey.value) {
+              throw new Error("Enter the admin key.");
+            }
+
+            await api(`/api/admin/resources/${encodeURIComponent(resource.slug)}`, {
+              method: "DELETE",
+              headers: {
+                Authorization: `Bearer ${adminKey.value}`,
+              },
+            });
+            await renderAdminResources();
+          } catch (requestError) {
+            deleteError.textContent = requestError.message;
+          }
+        });
+
+        row.append(details, button);
+        return row;
+      }));
+    } catch (requestError) {
+      deleteError.textContent = requestError.message;
+    }
   }
 
   renderOverview();

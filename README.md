@@ -19,8 +19,8 @@ ADMIN_KEY='veo-oil20261214' npm start
 ```
 
 The default development key is `change-me`. The admin page at `/admin` lets an
-admin add cameras or other resources. Each resource receives its own direct
-link.
+admin add or delete cameras and other resources. Each resource receives its own
+direct link.
 
 ## Data and privacy
 
