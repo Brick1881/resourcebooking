@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163c31">
+    <title>Admin · Øygarden IL</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark">ØIL</span>
+        <span>
+          <strong>Øygarden IL</strong>
+          <small>Shared resource tracker</small>
+        </span>
+      </a>
+      <a class="text-link" href="/">Public view</a>
+    </header>
+
+    <main class="page-shell narrow">
+      <section class="hero">
+        <p class="eyebrow">Admin</p>
+        <h1>Add shared resources</h1>
+        <p>Add cameras or other equipment. Each resource receives its own direct link.</p>
+      </section>
+
+      <form id="admin-form" class="panel">
+        <label>
+          Admin key
+          <input id="admin-key" type="password" autocomplete="current-password" required>
+        </label>
+        <label>
+          Resource name
+          <input id="resource-name" required maxlength="80" placeholder="Club camera 2">
+        </label>
+        <label>
+          URL slug
+          <input id="resource-slug" required maxlength="80" placeholder="camera-2">
+          <small>Letters, numbers and hyphens. This becomes the direct-link address.</small>
+        </label>
+        <label>
+          Resource type
+          <select id="resource-type">
+            <option value="camera">Camera</option>
+            <option value="resource">Other shared resource</option>
+          </select>
+        </label>
+        <p id="admin-error" class="form-error" role="alert"></p>
+        <button class="button button-primary full-width" type="submit">Add resource</button>
+      </form>
+
+      <div id="admin-result" class="panel" hidden>
+        <p class="eyebrow">Resource added</p>
+        <h2 id="created-name"></h2>
+        <a id="created-link" class="button button-primary" href="#">Open direct link</a>
+      </div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

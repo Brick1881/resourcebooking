@@ -1,0 +1,79 @@
+{
+  "resources": [
+    {
+      "id": "27c21ce2-0f2f-42f3-b6ce-ad4ced75be0b",
+      "name": "Club camera",
+      "slug": "camera",
+      "type": "camera",
+      "createdAt": "2026-12-14T12:02:22.342Z",
+      "currentHolder": {
+        "name": "Nils",
+        "phone": "41554804",
+        "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+      },
+      "history": [
+        {
+          "id": "b86bf422-2264-4625-8458-d47474f74c3a",
+          "action": "takeover",
+          "at": "2026-12-14T12:04:25.135Z",
+          "holder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
+          "id": "d619b4ed-0db8-4c0d-b96b-3796f745edd3",
+          "action": "checkout",
+          "at": "2026-12-14T12:04:14.196Z",
+          "holder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": null
+        },
+        {
+          "id": "f91233b6-2544-4d73-b723-7b2637d92aa6",
+          "action": "return",
+          "at": "2026-12-14T12:03:19.539Z",
+          "holder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
+          "id": "023983b8-6d54-45ff-b6f4-120f7256317d",
+          "action": "checkout",
+          "at": "2026-12-14T12:03:04.992Z",
+          "holder": {
+            "name": "Nils",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": null
+        }
+      ]
+    },
+    {
+      "id": "6cd268df-9ce3-4d2a-80f9-e0570e0defaa",
+      "name": "Veo Kamera 1",
+      "slug": "veo1",
+      "type": "camera",
+      "createdAt": "2026-12-14T12:07:34.839Z",
+      "currentHolder": null,
+      "history": []
+    }
+  ]
+}
