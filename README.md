@@ -15,7 +15,7 @@ direct link `http://localhost:3000/camera/camera`.
 Set `ADMIN_KEY` to a secret before running in a shared environment:
 
 ```sh
-ADMIN_KEY='veo-oil20261214' npm start
+ADMIN_KEY='change-me' npm start
 ```
 
 The default development key is `change-me`. The admin page at `/admin` lets an
