@@ -317,7 +317,9 @@ function createApp(store, adminKey = ADMIN_KEY) {
 }
 
 async function serveFile(response, fileName, status = 200) {
-  const filePath = path.join(PUBLIC_DIR, fileName);
+  const filePath = fileName === "index.html"
+    ? path.join(__dirname, fileName)
+    : path.join(PUBLIC_DIR, fileName);
   const extension = path.extname(filePath);
 
   try {
