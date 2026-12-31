@@ -13,6 +13,99 @@
       },
       "history": [
         {
+          "id": "f1e91edf-806f-4cd9-adcb-6e9bca08cd19",
+          "action": "checkout",
+          "at": "2026-12-31T10:49:26.562Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": null
+        },
+        {
+          "id": "b5173352-8254-4bf8-94cb-efb3af021ffb",
+          "action": "return",
+          "at": "2026-12-31T10:48:53.135Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
+          "id": "a76e52e2-f0f9-45b1-9575-a532bcc83076",
+          "action": "takeover",
+          "at": "2026-12-31T10:47:47.907Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
+          "id": "306ff97f-c733-4d80-b505-f55636840026",
+          "action": "checkout",
+          "at": "2026-12-31T10:47:46.437Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": null
+        },
+        {
+          "id": "2c869230-bf7a-4366-ad00-5a5481833fba",
+          "action": "return",
+          "at": "2026-12-31T10:47:23.838Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
+          "id": "0823ecf1-1b0a-4e3a-acbb-8b70cc7bfd56",
+          "action": "checkout",
+          "at": "2026-12-31T10:47:20.550Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": null
+        },
+        {
+          "id": "66482cba-5d2e-4d69-88ac-9ef3c2a42368",
+          "action": "return",
+          "at": "2026-12-31T10:47:16.202Z",
+          "holder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          },
+          "previousHolder": {
+            "name": "Nils Jakob Solsvik",
+            "phone": "41554804",
+            "deviceId": "fd834a90-0828-4676-9925-2fe1c7ba62f2"
+          }
+        },
+        {
           "id": "f106d58f-3a96-4f32-b938-d21160dc1507",
           "action": "checkout",
           "at": "2026-12-27T11:38:31.607Z",
@@ -26,11 +119,11 @@
       ]
     },
     {
-      "id": "29b5018b-de24-4915-86e8-eedf9700427b",
-      "name": "Veo Kamera 2",
-      "slug": "camera-2",
+      "id": "41d545c8-e7a5-498c-9646-602e830bda56",
+      "name": "kamera 3",
+      "slug": "kamera-3",
       "type": "camera",
-      "createdAt": "2026-12-27T11:38:16.895Z",
+      "createdAt": "2026-12-31T11:00:46.200Z",
       "currentHolder": null,
       "history": []
     }
