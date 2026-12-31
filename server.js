@@ -301,7 +301,7 @@ function createApp(store, adminKey = ADMIN_KEY) {
         return serveFile(response, "index.html");
       }
 
-      const staticMatch = pathname.match(/^\/(styles\.css|app\.js)$/);
+      const staticMatch = pathname.match(/^\/(?:public\/)?(styles\.css|app\.js|admin\.html)$/);
       if (request.method === "GET" && staticMatch) {
         return serveFile(response, staticMatch[1]);
       }
